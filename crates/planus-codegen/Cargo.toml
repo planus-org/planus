@@ -14,7 +14,6 @@ askama.workspace = true
 eyre.workspace = true
 heck.workspace = true
 random_color.workspace = true
-thiserror.workspace = true
 vec_map.workspace = true
 
 # Our crates

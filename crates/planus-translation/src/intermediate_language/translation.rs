@@ -419,8 +419,8 @@ impl<'a> Translator<'a> {
                             // We try to output as valid data as possible to prevent bogus error
                             // messages from being emitted on account of the bad data returned
                             // here
-                            Some(decl.variants.keys().enumerate().next().map_or_else(
-                                || Literal::EnumTag {
+                            Some(decl.variants.keys().enumerate().next().map_or(
+                                Literal::EnumTag {
                                     variant_index: 0,
                                     value: IntegerLiteral::U8(0),
                                 },

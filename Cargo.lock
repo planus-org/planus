@@ -1440,7 +1440,6 @@ dependencies = [
  "heck",
  "planus-types",
  "random_color",
- "thiserror 2.0.20",
  "vec_map",
 ]
 
