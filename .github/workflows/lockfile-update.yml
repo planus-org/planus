@@ -13,7 +13,7 @@ jobs:
       - name: Install rust
         uses: dtolnay/rust-toolchain@stable
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
       - name: Cargo update
         run: |
           cargo update --config 'resolver.incompatible-rust-versions="fallback"'
