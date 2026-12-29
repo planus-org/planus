@@ -49,7 +49,17 @@ impl<'buf> SliceWithStartOffset<'buf> {
 
     /// # Safety
     ///
-    /// Calling this function is only safe if you guarantee that `amount + N < self.len()`
+    /// Calling this function is only safe if `amount + N` does not overflow `usize`
+    /// and `amount + N <= self.len()` (equivalently,
+    /// `amount.checked_add(N).is_some_and(|end| end <= self.len())`).
+    ///
+    /// If `amount + N` overflows in release builds, `amount..amount + N` can wrap into
+    /// an inverted range and cause undefined behavior in [`slice::get_unchecked`].
+    ///
+    /// # Panics
+    ///
+    /// In debug builds, panics if `amount + N` or `self.offset_from_start + amount`
+    /// overflows `usize`.
     pub unsafe fn unchecked_advance_as_array<const N: usize>(
         &self,
         amount: usize,
