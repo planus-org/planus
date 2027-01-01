@@ -71,6 +71,8 @@ pub enum DeclInfo<'a, B: ?Sized + Backend> {
     Struct(B::StructInfo, &'a Struct),
     Enum(B::EnumInfo, &'a Enum),
     Union(B::UnionInfo, &'a Union),
+    // Never constructed until codegen for rpc services is implemented
+    #[allow(dead_code)]
     RpcService(B::RpcServiceInfo, &'a RpcService),
 }
 
